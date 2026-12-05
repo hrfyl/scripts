@@ -14,4 +14,6 @@
 payload:
   - DOMAIN-SUFFIX,taou.com
   - DOMAIN-SUFFIX,maimai.cn
+  - NOT,((GEOSITE,CN))
+  - NOT,((GEOIP,CN))
 
