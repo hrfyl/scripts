@@ -12,8 +12,10 @@
 # MATCH：全匹配
 
 payload:
-  - DOMAIN-SUFFIX,taou.com
-  - DOMAIN-SUFFIX,maimai.cn
-  - NOT,((GEOSITE,CN))
-  - NOT,((GEOIP,CN))
+  # block maimai
+  - AND,(AND,(DST-PORT,443),(NETWORK,udp)),(DOMAIN-SUFFIX,taou.com)
+  - AND,(AND,(DST-PORT,443),(NETWORK,udp)),(DOMAIN-SUFFIX,maimai.cn)
+  # block overseas
+  - AND,(AND,(DST-PORT,443),(NETWORK,udp)),(NOT,((GEOSITE,CN)))
+  - AND,(AND,(DST-PORT,443),(NETWORK,udp)),(NOT,((GEOIP,CN)))
 
